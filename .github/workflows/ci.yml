@@ -15,12 +15,12 @@ jobs:
         run: ls -la
     
       - name: Build image
-        run: docker build -t kathir47/react-app:ci . 
+        run: docker build -t kathir47/java-app:ci . 
 
       - name: Scan image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: kathir47/react-app:ci
+          image-ref: kathir47/java-app:ci
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
@@ -31,5 +31,5 @@ jobs:
 
       - name: Tag and push
         run: |
-          docker tag kathir47/react-app:ci kathir47/react-app:${GITHUB_SHA::7}
-          docker push kathir47/react-app:${GITHUB_SHA::7}
+          docker tag kathir47/java-app:ci kathir47/java-app:${GITHUB_SHA::7}
+          docker push kathir47/java-app:${GITHUB_SHA::7}
