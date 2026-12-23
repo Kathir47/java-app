@@ -9,3 +9,4 @@ Dependencies:    none (the program uses only what Java includes),
                  but Maven downloads its own build plugins on the first build
 Run as:          a non-root user
 Note:            building needs the JDK (the compiler). Running needs only the JRE.
+
